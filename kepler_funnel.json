@@ -1,0 +1,50 @@
+{
+  "survey": "kepler",
+  "timestamp_utc": "2026-12-29T21:49:17.868241+00:00",
+  "crossmatch_fits": "/home/antigravity/slb_count/data/kepler_dr4_20arcsec.fits",
+  "step1_total_xmatch_rows": 1381486,
+  "step1_after_mag_or_sep_cut": 1286266,
+  "step1_after_scrub_list_removal": 1286198,
+  "step1_scrub_removed_rows": 68,
+  "step1_after_has_nss_two_body_orbit": 10981,
+  "step1_unique_source_ids": 9546,
+  "step2_nss_rows_fetched": 9786,
+  "step2_unique_nss_source_ids": 9546,
+  "step2_solution_types": {
+    "Orbital": 7070,
+    "OrbitalPoorlyConstrained": 1293,
+    "EclipsingBinary": 832,
+    "SB1": 284,
+    "AstroSpectroSB1": 152,
+    "OrbitalAlternative": 144,
+    "SB2": 4,
+    "Pulsation": 3,
+    "EclipsingSpectroSB1": 3,
+    "SB1ScanAngleK1": 1
+  },
+  "step3_after_period_gt_20d": 8786,
+  "step3_geometry_breakdown_pre_inc_cut": {
+    "drop_inc": 8220,
+    "campbell_inc": 403,
+    "drop_no_inc_no_eclipse_time": 163
+  },
+  "step3_after_geometry_cut": 403,
+  "step3_campbell_inc_passed": 403,
+  "step3_thiele_innes_inc_passed": 0,
+  "step3_eclipse_time_only_no_inc_passed": 0,
+  "step4_5_drop_reasons": {
+    "no_conj_in_mission_span": 6
+  },
+  "step4_5_dropped_non_pd_total": 0,
+  "step4_5_candidates_with_mc_conj": 464,
+  "step4_5_unique_target_ids": 454,
+  "step6_pairs_with_tpf": 464,
+  "step6_in_tpf_mask": 340,
+  "step6_conj_in_tpf_span": 428,
+  "step6_coverage_ge_50pct": 421,
+  "step6_prob_in_window_ge_90pct": 2,
+  "N_testable_pairs": 0,
+  "N_testable": 0,
+  "verdict": "STOP",
+  "elapsed_seconds": 452.55
+}

@@ -1,0 +1,95 @@
+{
+  "created_at_utc": "2026-12-29T20:49:24.436375+00:00",
+  "script_path": "/home/antigravity/slb_count/section4_count.py",
+  "script_sha256": "3658440164b3c2b867c091c8b86399bb61042a889722d47bb327c4acad874fa9",
+  "git_commit": "none (standalone workspace, not a git repository)",
+  "pre_registration_docs": [
+    "/home/antigravity/upload/ba661885-f6cc-406e-8ae2-370f8d4ae29e/PRE_REGISTRATION_gaia_slb.txt",
+    "/home/antigravity/upload/ba661885-f6cc-406e-8ae2-370f8d4ae29e/PRE_REGISTRATION_gaia_slb_(1).txt"
+  ],
+  "survey_order": [
+    "k2",
+    "kepler"
+  ],
+  "rules": {
+    "crossmatch_cut": "phot_g_mean_mag > 14.5 OR 4.0 <= ang_dist <= 20.0 arcsec",
+    "known_issues_scrub": {
+      "fetch_date_utc": "2026-12-29T20:46:57.864940+00:00",
+      "source_page": "https://www.cosmos.esa.int/web/gaia/dr4-known-issues",
+      "lists": {
+        "NSSEclipsingSpectroSBxExcludedSrcs": {
+          "file": "gaia-dr4-known-issue-NSSEclipsingSpectroSBxExcludedSrcs/esbxtoReject.csv",
+          "raw_rows": 560,
+          "unique_source_ids": 560
+        },
+        "SourceEnvSpuriousSources": {
+          "file": "gaia-dr4-known-issue-SourceEnvSpuriousSources/gaia-dr4-known-issue-SourceEnvironment_SpuriousSources.txt",
+          "raw_rows": 942,
+          "unique_source_ids": 942
+        },
+        "NSSSpuriousSrcRVStwobodyorbit": {
+          "file": "gaia-dr4-known-issue-NSSSpuriousSrcRVStwobodyorbit/gaia-dr4-known-issue-NSSSpuriousSrcRVStwobodyorbit.csv",
+          "raw_rows": 111363,
+          "unique_source_ids": 111363
+        }
+      },
+      "total_unique_combined": 112862
+    },
+    "period_cut": "period > 20.0 days",
+    "inclination_cut": "|cos(i)| < 0.05 (Campbell: inclination; Thiele-Innes: derived from A,B,F,G)",
+    "eclipse_only_no_inc_policy": "ACCEPT via eclipse_time_primary / eclipse_time_secondary; log as separate category eclipse_time_only_no_inc in funnel",
+    "conjunction_epochs": {
+      "eclipse_solutions": "eclipse_time_primary + n*period and eclipse_time_secondary + n*period",
+      "astrometric_spectroscopic": "true anomaly nu = pi/2 - omega and 3*pi/2 - omega, Kepler equation to time",
+      "time_conversion": "Gaia DR4 ref_epoch J2017.5 = JD 2457936.875 (TCB) -> astropy.time scale=tcb -> .tdb.jd - 2454833.0 (BKJD)"
+    },
+    "covariance_mc": {
+      "n_draws": 5000,
+      "rng_seed": 20261229,
+      "pd_check": "require positive-definite correlation matrix on active fitted parameters; drop and count non-PD sources",
+      "correlations_order": "upper triangle, column-major, indexed by bit_index per Gaia DR4 datamodel"
+    },
+    "window_definition": {
+      "half_width": "3.5 * 12h = 1.75 days",
+      "full_window": "[t_N - 3.5*12h, t_N + 3.5*12h]",
+      "cadence_days": "29.424 / 1440.0",
+      "coverage_threshold": 0.5,
+      "prob_in_window_threshold": 0.9
+    },
+    "testable_flags": [
+      "in_tpf_mask (Gaia DR4 ra,dec propagated from J2017.5 to TPF obs epoch via pmra,pmdec inside aperture HDU (ap & 1) > 0 via WCS)",
+      "conj_in_tpf_span (>=1 predicted conjunction inside TPF TIME span)",
+      "coverage_ge_50pct (QUALITY==0 fraction in [t_N - 3.5*12h, t_N + 3.5*12h] >= 0.5)",
+      "prob_in_window_ge_90pct (P(MC draw within observed QUALITY==0 coverage window) >= 0.9)"
+    ],
+    "stopping_rule": "STOP if N_testable < 10 else PROCEED",
+    "allowed_tpf_inputs": [
+      "TIME",
+      "QUALITY",
+      "aperture HDU (index 2)",
+      "WCS"
+    ]
+  },
+  "updated_at_utc": "2026-12-29T21:39:20.364280+00:00",
+  "update_note": "Added per-target TPF metadata checkpoint cache under checkpoints/{survey}/tpf_meta/ (I/O only, zero science/cut/rule changes).",
+  "changelog": [
+    {
+      "date_utc": "2026-12-29T20:56:14Z",
+      "stage": "k2_start_and_complete",
+      "script_sha256": "d7a2a57759a5bb922781daad200f7c9c722a3ead6e2dbddab32410e15cb73465",
+      "note": "Locked K2 Section 4 run (fixed STScI K2 archive URL layout c0..c9 and c101/c102, c111/c112; fail-fast on HTTP 404). Produced k2_funnel.json and k2_testable_targets.csv."
+    },
+    {
+      "date_utc": "2026-12-29T21:19:17Z",
+      "stage": "kepler_start_parallel",
+      "script_sha256": "949435a02a5b99e4312b3eb8bfc3ddd89ebd92aa2e1f689f19aca2621bf6d835",
+      "note": "Difference from K2 start sha256: ThreadPoolExecutor(max_workers=12) for concurrent per-target TPF downloads only. No science, cut, window, or rule changes."
+    },
+    {
+      "date_utc": "2026-12-29T21:39:18Z",
+      "stage": "kepler_complete",
+      "script_sha256": "3658440164b3c2b867c091c8b86399bb61042a889722d47bb327c4acad874fa9",
+      "note": "Added per-target TPF metadata pickle cache (I/O only, TIME/QUALITY/aperture/WCS). No science, cut, window, or rule changes. Produced kepler_funnel.json and kepler_testable_targets.csv."
+    }
+  ]
+}
